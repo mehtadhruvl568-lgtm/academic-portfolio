@@ -1,10 +1,10 @@
 {
   "name": "Dhruv Mehta",
-  "role": "Computer Science & AI",
+  "role": "Artificial Intelligence",
   "affiliation": "Institute of Engineering & Management, Kolkata",
   "bio": "I am interested in artificial intelligence, machine learning, and research that connects computing with real-world problems.",
   "photo": "",
-  "theme": "indigo",
+  "theme": "waterfront",
   "cv": "",
   "sections": {
     "research": [
@@ -47,6 +47,10 @@
         "detail": "",
         "url": "https://github.com/mehtadhruvl568-lgtm"
       }
-    ]
-  }
+    ],
+    "team": [],
+    "contact": []
+  },
+  "tagline": "Computer Science · Machine Learning",
+  "background": "waterfront.svg"
 }
