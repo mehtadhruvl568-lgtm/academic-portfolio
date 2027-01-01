@@ -2,7 +2,11 @@
 
 [Public website](https://mehtadhruvl568-lgtm.github.io/academic-portfolio/)
 
-## Edit without writing code
+## Separate visual editor
+
+[Open Portfolio Studio](https://mehtadhruvl568-lgtm.github.io/academic-portfolio/editor/). Use a fine-grained token limited to this repository with Contents: Read and write. The editor checks the signed-in token owner through GitHub's API, keeps the token only in memory, and writes the profile and selected uploaded media when you click Save & publish. Never submit tokens in chat. The public site automatically rebuilds on saved commits. Uploaded files and profile edits are publicly accessible and remain in Git history. You may revoke your token in GitHub settings at any time.
+
+## Alternative GitHub workflow editor without writing code
 
 1. Sign in to the owner GitHub account and open the [Portfolio editor](https://github.com/mehtadhruvl568-lgtm/academic-portfolio/actions/workflows/portfolio.yml).
 2. Select **Run workflow**, branch **main**, and operation **save**.
