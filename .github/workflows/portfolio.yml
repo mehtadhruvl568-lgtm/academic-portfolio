@@ -1,0 +1,76 @@
+name: Portfolio editor and publisher
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/portfolio.yml', 'tools/edit_profile.py']
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Save an item, remove an item, or publish without editing'
+        type: choice
+        default: 'publish only'
+        options: ['publish only', 'save', 'remove']
+      section:
+        description: 'Choose what you want to change'
+        type: choice
+        default: name
+        options: [name, role, tagline, affiliation, bio, photo, background, theme, cv, education, research, projects, publications, awards, teaching, team, contact, links]
+      title:
+        description: 'Section entry title (leave blank for name, bio, theme, photo, etc.)'
+        type: string
+        required: false
+      existing_title:
+        description: 'Optional: old title when renaming an existing entry'
+        type: string
+        required: false
+      subtitle:
+        description: 'Entry subtitle, dates, institution, or short label'
+        type: string
+        required: false
+      value:
+        description: 'New text, description, photo/background/CV path or theme name'
+        type: string
+        required: false
+      url:
+        description: 'Optional HTTPS link for an entry'
+        type: string
+        required: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-main
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.actor == 'mehtadhruvl568-lgtm')
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Save owner changes to repository
+        if: github.event_name == 'workflow_dispatch' && inputs.operation != 'publish only'
+        run: |
+          python3 tools/edit_profile.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/profile.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update portfolio through owner editor"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
