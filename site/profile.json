@@ -1,0 +1,52 @@
+{
+  "name": "Dhruv Mehta",
+  "role": "Computer Science & AI",
+  "affiliation": "Institute of Engineering & Management, Kolkata",
+  "bio": "I am interested in artificial intelligence, machine learning, and research that connects computing with real-world problems.",
+  "photo": "",
+  "theme": "indigo",
+  "cv": "",
+  "sections": {
+    "research": [
+      {
+        "title": "Artificial intelligence & machine learning",
+        "detail": "Research interests in learning systems, AI evaluation, and interpretability.",
+        "subtitle": "Research interests",
+        "url": ""
+      }
+    ],
+    "education": [
+      {
+        "title": "B.Tech · Computer Science and Business Systems",
+        "subtitle": "Institute of Engineering & Management, Kolkata",
+        "detail": "",
+        "url": ""
+      }
+    ],
+    "projects": [
+      {
+        "title": "ElectroRoute",
+        "subtitle": "EV infrastructure planning prototype",
+        "detail": "A geospatial and machine-learning planning demonstration that compares simulated candidate sites under budget constraints.",
+        "url": "https://mehtadhruvl568-lgtm.github.io/Dhruv-ev-project.github.io/bengal/"
+      },
+      {
+        "title": "StreamGuard",
+        "subtitle": "Software project",
+        "detail": "An exploration of content filtering during streaming.",
+        "url": "https://github.com/mehtadhruvl568-lgtm/StreamGuard"
+      }
+    ],
+    "publications": [],
+    "awards": [],
+    "teaching": [],
+    "links": [
+      {
+        "title": "GitHub",
+        "subtitle": "",
+        "detail": "",
+        "url": "https://github.com/mehtadhruvl568-lgtm"
+      }
+    ]
+  }
+}
